@@ -2,11 +2,15 @@ const $ = (id) => document.getElementById(id);
 const lesson = (id) => unit.lessons.find((l) => l.id === id);
 const esc = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const nameOf = (id) => esc(lesson(id).title);
+const budgets = [5, 10, 15, 20, 30, 45, 60];
+let projecting = false;
 const fresh = () => ({
   missed: [...sample.missed],
   tomorrow: sample.tomorrow,
   results: {},
   done: [],
+  budget: 15,
+  reasonMisses: [],
   stage: 'pick',
   problem: 0,
   steps: [],
@@ -55,6 +59,9 @@ function restore() {
       (old.done.length || old.steps.length || old.passed || Object.keys(old.results).length)
     )
       return;
+    old.budget = budgets.includes(old.budget) ? old.budget : 15;
+    old.reasonMisses = Array.isArray(old.reasonMisses)
+      ? old.reasonMisses.filter(id => old.results[id] === false) : [];
     s = old;
     const { row } = currentBoard();
     if (
@@ -106,6 +113,71 @@ function route(path) {
  ${path.canWait.length ? `<div class="comparison"><span>All missed lessons</span><s>${sum(s.missed)} min</s><strong>Tonight</strong><strong>${sum(path.tonight)} min</strong></div>` : ''}`;
 }
 
+function timeBox(path, editable) {
+  const { total, fits, extra } = fitReview(unit.lessons, path.tonight, s.budget);
+  if (!total) return '';
+  const options = budgets.map(n => `<option value="${n}" ${n === s.budget ? 'selected' : ''}>${n} min</option>`).join('');
+  const title = editable
+    ? `<div class="row"><label for="budget">Time for review</label><select id="budget">${options}</select></div>`
+    : `<strong>Review time · ${s.budget} min available</strong>`;
+  const over = total - s.budget;
+  const first = fits.length ? 'Start with ' + fits.map(id => 'lesson ' + id).join(', ') + '.' : 'Try a quick check first.';
+  const detail = over > 0
+    ? first + ' Allow ' + over + ' more min for the full review. ' + (extra.length === 1 ? 'Lesson ' + extra[0] + ' is' : 'Lessons ' + extra.join(', ') + ' are') + ' still required.'
+    : 'Your review fits. ' + (over ? -over + ' min to spare.' : 'It uses your full budget.');
+  const completed = sum(s.done);
+  const segments = [
+    ['finished', completed],
+    ['', Math.max(0, Math.min(s.budget, total) - completed)],
+    ['extra', Math.max(0, total - Math.max(s.budget, completed))],
+    ['empty', Math.max(0, -over)],
+  ];
+  return `<section class="timebox" aria-label="Review time">${title}
+   <div class="meter" aria-hidden="true">${segments.filter(([, time]) => time > 0).map(([style, time]) => `<i class="${style}" style="flex:${time}"></i>`).join('')}</div>
+   <div aria-live="polite"><strong>${total} min planned · ${over > 0 ? over + ' min over' : 'Within budget'}</strong>
+   <p>${s.done.length ? s.done.length + ' of ' + path.tonight.length + ' lessons complete. ' + (total - completed) + ' min left to review.' : detail}</p></div>
+   <small>Checks and tomorrow’s problem take extra time.</small></section>`;
+}
+
+function classNote(path) {
+  const lines = ['Before lesson ' + s.tomorrow + ' · ' + lesson(s.tomorrow).title];
+  const list = ids => ids.map(id => lesson(id).title).join(', ');
+  if (s.missed.length) lines.push('I missed lessons ' + s.missed.join(', ') + '.');
+  const passed = path.skipped.filter(id => s.results[id]);
+  if (passed.length) lines.push('I passed the check for ' + list(passed) + '.');
+  for (const id of path.tonight) {
+    const q = lesson(id).check;
+    if (s.reasonMisses.includes(id))
+      lines.push('I got the answer right for “' + q.question + '” but missed the reason. Can we go over why this works? ' + q.reasons[q.correctReason] + '.');
+    else if (s.results[id] === false) lines.push('I needed help with ' + lesson(id).title + '.');
+  }
+  if (s.done.length) lines.push('Practice complete — ' + list(s.done) + '.');
+  const remaining = path.tonight.slice(s.done.length);
+  if (remaining.length) lines.push('Still to review — ' + list(remaining) + ' (about ' + sum(remaining) + ' min).');
+  if (s.passed) lines.push(s.tomorrow === 9 ? 'I solved ' + equation(problems[s.problem]) + ' with x = ' + solution(problems[s.problem]) + '.' : 'I solved the practice problem for lesson ' + s.tomorrow + '.');
+  for (const {id, neededBy} of path.canWait)
+    if (neededBy) lines.push('Before lesson ' + neededBy + ' — ' + lesson(id).title + '.');
+  return lines.join('\n\n');
+}
+
+function notePanel(path) {
+  return `<details class="note" ${s.passed ? 'open' : ''}><summary>My note for class</summary>
+    <div id="noteText">${esc(classNote(path))}</div>
+    <div class="row"><button id="download">Save as text</button><button id="print">Print note</button></div>
+    <small>Nothing is sent to your teacher.</small></details>`;
+}
+
+function projectWarmup() {
+  const w = bestWarmup(unit, roster.map(forTarget), classTarget);
+  const skill = lesson(w.lessonId);
+  const q = skill.check;
+  return `<div class="project"><div class="row"><strong>Re-entry · Class warm-up</strong><button id="closeProject">Exit to roster</button></div>
+   <div><p class="kicker">${nameOf(skill.id)}</p><h1 tabindex="-1">${esc(q.question)}</h1>
+   <p>What’s your first step? Explain your reasoning to a partner.</p>
+   <details><summary>Show solution</summary><strong>${esc(q.options[q.answer])}</strong><p>${esc(q.reasons[q.correctReason])}.</p></details></div></div>`;
+}
+
+
 function preview() {
   const path = plan(),
     count = path.tonight.length;
@@ -129,7 +201,7 @@ function pick() {
     ) +
     `
  <div class="layout"><section class="sheet"><div class="row"><h2>Missed lessons</h2><div class="tools"><button id="demo" ${s.tomorrow === 9 && s.missed.join() === sample.missed.join() ? 'hidden' : ''}>Try example</button><button id="clear">Clear</button></div></div>
- <button class="jump" id="jump">${summary()}</button><div class="list">${before.map((l) => choice(l.id)).join('') || '<p>This is the first lesson in the unit.</p>'}</div><p class="muted" id="count">${s.missed.length} of ${before.length} selected${s.tomorrow === 9 && s.missed.join() === sample.missed.join() ? ' · Example' : ''}</p></section>
+ <button class="jump" id="jump">${summary()}</button><div class="list">${before.map((l) => choice(l.id)).join('') || '<p>This is the first lesson in the unit.</p>'}</div><p class="muted" id="count">${s.missed.length} of ${before.length} selected${s.tomorrow === 9 && s.missed.join() === sample.missed.join() ? ' · Example' : ''}</p><div id="time">${timeBox(plan(), true)}</div></section>
  <aside class="picker"><div class="flight">${plane}<label for="tomorrow">Tomorrow’s lesson</label><select id="tomorrow">${unit.lessons.map((l) => `<option value="${l.id}" ${s.tomorrow === l.id ? 'selected' : ''}>${l.id}. ${nameOf(l.id)}</option>`).join('')}</select></div>
  <div class="pad" id="preview" aria-live="polite" tabindex="-1">${preview()}</div></aside></div>`
   );
@@ -142,9 +214,10 @@ function question(q, cta) {
 }
 function sidebar(path) {
   return `<aside class="pad"><h2>Before lesson ${s.tomorrow}</h2><p>${nameOf(s.tomorrow)}</p>
+ ${timeBox(path, false)}
  ${path.tonight.map((id) => line(id, s.done.includes(id) ? 'Practice complete' : why(id, s.tomorrow))).join('')}
  ${path.skipped.map((id) => line(id, s.results[id] ? 'Passed the check' : 'Covered by a later check')).join('')}
- ${waiting(path)}<button class="compact" id="edit">Restart with these selections</button></aside>`;
+ ${notePanel(path)}${waiting(path)}<button class="compact" id="edit">Restart with these selections</button></aside>`;
 }
 function studentView() {
   if (s.stage === 'pick') return pick();
@@ -222,6 +295,7 @@ function warmup(w) {
  <h2>${nameOf(w.lessonId)}</h2><p class="compact">This would help ${esc(who)}. It covers the most students. Ties go to the earlier lesson.</p>
  <div class="example"><strong>Ask the class</strong><br>${esc(skill.check.question)}</div>
  <details><summary>Reveal the reasoning</summary><p>${esc(skill.check.options[skill.check.answer])}. ${esc(skill.check.reasons[skill.check.correctReason])}.</p></details>
+ <button id="project" class="primary">Project warm-up</button>
  <button id="return">Return to student view</button>`;
 }
 function editPupil(student, idx) {
@@ -343,7 +417,7 @@ function carry() {
   const wait = plan().canWait;
   const next = nextTarget(wait);
   if (!next) return;
-  s = { ...fresh(), tomorrow: next, missed: wait.map((l) => l.id) };
+  s = { ...fresh(), budget: s.budget, tomorrow: next, missed: wait.map((l) => l.id) };
 }
 
 function evidence() {
@@ -363,6 +437,13 @@ function render(focus = true) {
   save();
   $('student').setAttribute('aria-pressed', !teacher);
   $('teacher').setAttribute('aria-pressed', teacher);
+  document.querySelector('header').hidden = projecting;
+  if (projecting) {
+    $('app').innerHTML = projectWarmup();
+    document.querySelector('h1').focus();
+    window.scrollTo(0, 0);
+    return;
+  }
   $('app').innerHTML =
     (teacher ? classView() : studentView()) +
     `<footer>${demoMode ? 'Example session. Reload to reset.' : teacher ? 'Fictional records reset on reload.' : saved ? 'Progress saved in this browser.' : 'Storage unavailable. Keep this page open.'} Times are estimates from the lesson map.${teacher || s.stage === 'pick' ? evidence() : ''}</footer>`;
@@ -373,6 +454,7 @@ function render(focus = true) {
 }
 function check(id, correct, reasonMiss = false) {
   s.results[id] = correct;
+  if (reasonMiss && !correct) s.reasonMisses.push(id);
   s.positive = correct;
   s.notice = correct
     ? 'Answer and reason correct. You can skip lesson ' + id + '.'
@@ -387,6 +469,13 @@ function check(id, correct, reasonMiss = false) {
 }
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.id === 'budget') {
+    s.budget = Number(el.value);
+    $('time').innerHTML = timeBox(plan(), true);
+    $('budget').focus({preventScroll: true});
+    save();
+    return;
+  }
   if (el.id === 'classTarget') {
     classTarget = Number(el.value);
     editing = null;
@@ -398,12 +487,13 @@ document.addEventListener('change', (e) => {
 
   if (el.id === 'tomorrow') {
     const t = Number(el.value);
-    s = { ...fresh(), tomorrow: t, missed: s.missed.filter((i) => i < t) };
+    s = { ...fresh(), budget: s.budget, tomorrow: t, missed: s.missed.filter((i) => i < t) };
     render(false);
     $('tomorrow').focus();
   } else if (el.type === 'checkbox') {
     s.missed = [...document.querySelectorAll('input:checked')].map((input) => Number(input.value));
     $('preview').innerHTML = preview();
+    $('time').innerHTML = timeBox(plan(), true);
     $('jump').textContent = summary();
     $('demo').hidden = s.tomorrow === 9 && s.missed.join() === sample.missed.join();
     $('count').textContent =
@@ -423,6 +513,25 @@ document.addEventListener('click', (e) => {
     return;
   }
   switch (button.id) {
+    case 'project':
+      projecting = true;
+      break;
+    case 'closeProject':
+      projecting = false;
+      render(false);
+      $('project').focus();
+      return;
+    case 'print':
+      window.print();
+      return;
+    case 'download': {
+      const link = document.createElement('a');
+      link.download = 'Re-entry-lesson-' + s.tomorrow + '.txt';
+      link.href = URL.createObjectURL(new Blob([classNote(plan())], {type: 'text/plain;charset=utf-8'}));
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      return;
+    }
     case 'restore':
       roster = structuredClone(students);
       classTarget = 9;
@@ -459,6 +568,8 @@ document.addEventListener('click', (e) => {
       teacher = false;
       break;
     case 'clear':
+      s = { ...fresh(), budget: s.budget, tomorrow: s.tomorrow, missed: [] };
+      break;
     case 'reset':
       s = { ...fresh(), tomorrow: s.tomorrow, missed: [] };
       break;
@@ -466,7 +577,7 @@ document.addEventListener('click', (e) => {
       s = fresh();
       break;
     case 'edit':
-      s = { ...fresh(), tomorrow: s.tomorrow, missed: s.missed };
+      s = { ...fresh(), budget: s.budget, tomorrow: s.tomorrow, missed: s.missed };
       break;
     case 'go':
       s.stage = 'check';
@@ -480,6 +591,9 @@ document.addEventListener('click', (e) => {
       return;
   }
   render();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && projecting) $('closeProject').click();
 });
 document.addEventListener('submit', (e) => {
   e.preventDefault();

@@ -22,6 +22,7 @@ const scripts = [
   'const stats=' + JSON.stringify(rows) + ';',
   'const unit = ' + JSON.stringify(unit).replaceAll('<', '\\u003c') + ';',
   read('balance.mjs').replace(/^export /gm, ''),
+  read('session.mjs').replace(/^export /gm, ''),
   read('app.js'),
 ].join('\n');
 const page = read('page.html')

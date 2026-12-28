@@ -23,10 +23,16 @@ Open `dist/index.html` in a browser. For a public demo, serve just that file as 
 3. Solve 7 − 3x = x − 5. Choose an invalid move to see feedback, then use either valid first move. Undo works. Reload between steps. Finish with x = 3, check by substitution, then plan for 10 using the waiting list. Lesson 7 comes back and 8 still waits.
 4. Open **Teacher**. The sample class needs two-step equations. Edit Jo and set lesson 6 to **Missed · passed check**. Now only Sam needs a warm-up, and the tie goes to one-step equations. Reset the class to repeat.
 
+## Try a ten-minute review
+
+Set **Time for review** to 10 minutes in the example. Both skills stay in the plan even though the review runs four minutes over. After the missed reasoning and the successful lesson 5 check above, only eight minutes of review remain. The budget includes completed practice and excludes checks and tomorrow’s problem.
+
+Open **My note for class** to print or save a local text file with the missed lessons, tricky question and progress. The student decides whether to share it. In the teacher view, **Project warm-up** hides the roster and answer. Reveal the solution, stop sharing the screen and exit to the roster.
+
 ## Check the implementation
 
 ```sh
-node --test simulation/engine.test.mjs web/balance.test.mjs
+node --test simulation/engine.test.mjs web/balance.test.mjs web/session.test.mjs
 node simulation/run.mjs
 ```
 
