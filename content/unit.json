@@ -1,0 +1,270 @@
+{
+  "id": "linear-equations",
+  "title": "Linear equations",
+  "lessons": [
+    {
+      "id": 1,
+      "title": "Negative numbers",
+      "needs": [],
+      "minutes": 8,
+      "check": {
+        "question": "What is −3 − 5?",
+        "options": ["2", "−2", "−8", "8"],
+        "answer": 2,
+        "reasons": [
+          "Subtracting 5 moves 5 steps further left from −3 on the number line",
+          "Two minus signs make a plus, so the answer is positive",
+          "The signs are different, so take 3 away from 5"
+        ],
+        "correctReason": 0
+      },
+      "explanation": "Picture a number line. Adding a positive number moves right; subtracting a positive number moves left. Subtracting a negative is the same as adding, so 4 − (−6) = 4 + 6. When you multiply or divide two numbers, matching signs give a positive answer and different signs give a negative one: −4 × 3 = −12, but −4 × (−3) = 12.",
+      "example": "Work out 4 − (−6) + (−9).\nSubtracting −6 is the same as adding 6: 4 + 6 = 10.\nAdding −9 is the same as subtracting 9: 10 − 9 = 1.\nThe answer is 1.",
+      "practice": {
+        "question": "What is −6 − (−2)?",
+        "options": ["−8", "−4", "4", "8"],
+        "answer": 1
+      }
+    },
+    {
+      "id": 2,
+      "title": "Order of operations",
+      "needs": [1],
+      "minutes": 8,
+      "check": {
+        "question": "What is 10 − 2 × (−3)?",
+        "options": ["16", "4", "−24", "24"],
+        "answer": 0,
+        "reasons": [
+          "Work from left to right: 10 − 2 first, then multiply by −3",
+          "Multiply first: 2 × (−3) = −6, then work out 10 − (−6)",
+          "Multiply first: 2 × 3 = 6, then work out 10 − 6"
+        ],
+        "correctReason": 1
+      },
+      "explanation": "Do brackets first, then powers, then multiplication and division, then addition and subtraction. Multiplication and division are equally important, so work through them from left to right. The same goes for addition and subtraction. Keep each minus sign attached to its number as you go.",
+      "example": "Work out 20 − 3 × (7 − 5)².\nBrackets: 7 − 5 = 2.\nPowers: 2² = 4.\nMultiply: 3 × 4 = 12.\nSubtract: 20 − 12 = 8.\nThe answer is 8.",
+      "practice": {
+        "question": "What is 18 ÷ (−3) + 4 × 2?",
+        "options": ["−14", "−4", "2", "14"],
+        "answer": 2
+      }
+    },
+    {
+      "id": 3,
+      "title": "Like terms",
+      "needs": [2],
+      "minutes": 7,
+      "check": {
+        "question": "Simplify 5x + 3 − 2x + 4.",
+        "options": ["10x", "3x + 7", "7x + 7", "3x − 1"],
+        "answer": 1,
+        "reasons": [
+          "All four numbers can be combined, because x is just a letter",
+          "The minus sign applies to everything that comes after it",
+          "Each term keeps the sign in front of it, and x terms only combine with x terms"
+        ],
+        "correctReason": 2
+      },
+      "explanation": "Like terms have the same letter part, so 5x and 2x are like terms, but 5x and 3 are not. The sign in front of a term belongs to that term and moves with it. Combine the x terms, then combine the plain numbers. Stop there: 3x + 7 cannot be made any shorter.",
+      "example": "Simplify 4x − 6 − 7x + 2.\nCombine the x terms: 4x − 7x = −3x.\nCombine the numbers: −6 + 2 = −4.\nThe answer is −3x − 4.",
+      "practice": {
+        "question": "Simplify 2x − 5 − 6x + 1.",
+        "options": ["8x − 4", "−4x − 6", "−8x", "−4x − 4"],
+        "answer": 3
+      }
+    },
+    {
+      "id": 4,
+      "title": "Expanding brackets",
+      "needs": [3],
+      "minutes": 8,
+      "check": {
+        "question": "Expand −3(x − 4).",
+        "options": ["−3x − 12", "−3x − 4", "−3x + 12", "3x − 12"],
+        "answer": 2,
+        "reasons": [
+          "The −3 only multiplies the x",
+          "The −3 multiplies both terms, and −3 × (−4) = 12",
+          "The −3 multiplies both terms, and the minus sign stays in front of the 12"
+        ],
+        "correctReason": 1
+      },
+      "explanation": "The number outside a bracket multiplies every term inside it, not just the first one. If that number is negative, its minus sign is part of the multiplication, so it changes the sign of every term inside. After expanding, combine any like terms.",
+      "example": "Expand and simplify 5(x + 2) − 2(x − 3).\nFirst bracket: 5 × x + 5 × 2 = 5x + 10.\nSecond bracket: −2 × x = −2x and −2 × (−3) = 6.\nTogether: 5x + 10 − 2x + 6.\nThe answer is 3x + 16.",
+      "practice": {
+        "question": "Expand and simplify 4(x − 2) + 3x.",
+        "options": ["7x − 8", "7x − 2", "12x − 8", "7x + 8"],
+        "answer": 0
+      }
+    },
+    {
+      "id": 5,
+      "title": "One-step equations",
+      "needs": [1],
+      "minutes": 6,
+      "check": {
+        "question": "Solve x + 9 = 4.",
+        "options": ["x = 13", "x = 5", "x = −13", "x = −5"],
+        "answer": 3,
+        "reasons": [
+          "Subtract 9 from both sides, because that undoes + 9",
+          "Add 9 to both sides, because the equation has + 9 in it",
+          "Work out 9 − 4, because you always take the smaller number from the larger one"
+        ],
+        "correctReason": 0
+      },
+      "explanation": "To solve an equation, get x on its own. Look at what has been done to x and do the opposite: adding and subtracting undo each other, and multiplying and dividing undo each other. Always do the same thing to both sides so they stay equal. Put your answer back into the equation to check it.",
+      "example": "Solve −4x = 20.\nx has been multiplied by −4, so divide both sides by −4.\nx = 20 ÷ (−4) = −5.\nCheck: −4 × (−5) = 20, which is correct.",
+      "practice": {
+        "question": "Solve x ÷ 3 = −6.",
+        "options": ["x = −2", "x = 18", "x = −9", "x = −18"],
+        "answer": 3
+      }
+    },
+    {
+      "id": 6,
+      "title": "Two-step equations",
+      "needs": [2, 5],
+      "minutes": 8,
+      "check": {
+        "question": "Solve 3x + 5 = −7.",
+        "options": ["x = −4", "x = −2/3", "x = 4", "x = −36"],
+        "answer": 0,
+        "reasons": [
+          "Add 5 to both sides, then divide both sides by 3",
+          "Subtract 5 from both sides, then multiply both sides by 3",
+          "Subtract 5 from both sides, then divide both sides by 3"
+        ],
+        "correctReason": 2
+      },
+      "explanation": "In 3x + 5, x is multiplied by 3 first and then 5 is added. Undo those steps in reverse order: deal with the + 5 first, then the × 3. Do each step to the whole of both sides, and check your answer in the original equation.",
+      "example": "Solve 4 − 2x = 10.\nSubtract 4 from both sides: −2x = 6.\nDivide both sides by −2: x = −3.\nCheck: 4 − 2 × (−3) = 4 + 6 = 10, which is correct.",
+      "practice": {
+        "question": "Solve 5x − 8 = 12.",
+        "options": ["x = 0.8", "x = 4", "x = 20", "x = 100"],
+        "answer": 1
+      }
+    },
+    {
+      "id": 7,
+      "title": "Equations with brackets",
+      "needs": [4, 6],
+      "minutes": 9,
+      "check": {
+        "question": "Solve 2(x − 3) = 10.",
+        "options": ["x = 2", "x = 6.5", "x = 16", "x = 8"],
+        "answer": 3,
+        "reasons": [
+          "Expand to 2x − 3 = 10, then add 3 and divide by 2",
+          "Expand to 2x − 6 = 10, then add 6 and divide by 2",
+          "Expand to 2x − 6 = 10, then subtract 6 and divide by 2"
+        ],
+        "correctReason": 1
+      },
+      "explanation": "Expand the bracket first, multiplying every term inside it. Combine any like terms on that side. You now have a two-step equation, which you already know how to solve. Check your answer in the original equation, with the bracket still there.",
+      "example": "Solve 3(2x + 1) − 4 = 17.\nExpand: 6x + 3 − 4 = 17.\nCombine the numbers: 6x − 1 = 17.\nAdd 1 to both sides: 6x = 18.\nDivide both sides by 6: x = 3.\nCheck: 3 × (2 × 3 + 1) − 4 = 21 − 4 = 17, which is correct.",
+      "practice": {
+        "question": "Solve −2(x + 5) = 6.",
+        "options": ["x = 2", "x = −8", "x = −5.5", "x = 8"],
+        "answer": 1
+      }
+    },
+    {
+      "id": 8,
+      "title": "Word problems into equations",
+      "needs": [6],
+      "minutes": 9,
+      "check": {
+        "question": "A taxi costs ₹50 to start, plus ₹12 for each kilometre. A ride costs ₹170. Which equation finds the distance, d kilometres?",
+        "options": ["50d + 12 = 170", "62d = 170", "12d + 50 = 170", "12d − 50 = 170"],
+        "answer": 2,
+        "reasons": [
+          "₹12 is paid for every kilometre, but ₹50 is paid only once",
+          "₹50 and ₹12 are both costs, so add them before multiplying by d",
+          "₹50 comes first in the question, so it goes with d"
+        ],
+        "correctReason": 0
+      },
+      "explanation": "Start by choosing a letter for the number you want to find. Words like \"each\" or \"per\" tell you to multiply by that letter. An amount that happens only once is added or subtracted on its own. Write what the total equals, solve the equation, then check that your answer fits the story.",
+      "example": "Riya thinks of a number, multiplies it by 4 and subtracts 7. The result is 21. What is the number?\nLet the number be n: 4n − 7 = 21.\nAdd 7 to both sides: 4n = 28.\nDivide both sides by 4: n = 7.\nCheck: 4 × 7 − 7 = 21, which is correct.",
+      "practice": {
+        "question": "A gym charges a ₹300 joining fee, plus ₹150 for each month. Aman has paid ₹1200 in total. How many months does that cover?",
+        "options": ["8", "10", "4", "6"],
+        "answer": 3
+      }
+    },
+    {
+      "id": 9,
+      "title": "Variables on both sides",
+      "needs": [3, 6],
+      "minutes": 10,
+      "check": {
+        "question": "Solve 5x − 4 = 2x + 11.",
+        "options": ["x = 15/7", "x = 5", "x = 7/3", "x = 15"],
+        "answer": 1,
+        "reasons": [
+          "Subtract 2x from both sides and add 4 to both sides, so 3x = 15",
+          "Add 2x to both sides and add 4 to both sides, so 7x = 15",
+          "Subtract 2x from both sides and subtract 4 from both sides, so 3x = 7"
+        ],
+        "correctReason": 0
+      },
+      "explanation": "When x appears on both sides, first remove it from one side. Subtract the smaller x term from both sides, so that you keep a positive number of x's. What is left is a two-step equation. Check by putting your answer into both sides: they should give the same number.",
+      "example": "Solve 2x + 9 = 6x − 7.\nSubtract 2x from both sides: 9 = 4x − 7.\nAdd 7 to both sides: 16 = 4x.\nDivide both sides by 4: x = 4.\nCheck: 2 × 4 + 9 = 17 and 6 × 4 − 7 = 17, so both sides match.",
+      "practice": {
+        "question": "Solve 7 − 3x = x − 5.",
+        "options": ["x = 3", "x = 6", "x = −3", "x = 0.5"],
+        "answer": 0
+      }
+    },
+    {
+      "id": 10,
+      "title": "Brackets on both sides",
+      "needs": [7, 9],
+      "minutes": 10,
+      "check": {
+        "question": "Solve 3(x + 2) = 5(x − 2).",
+        "options": ["x = 8", "x = 2", "x = −2", "x = 16"],
+        "answer": 0,
+        "reasons": [
+          "Expand to 3x + 2 = 5x − 2, then collect the x terms on one side",
+          "Expand to 3x + 6 = 5x + 10, then collect the x terms on one side",
+          "Expand to 3x + 6 = 5x − 10, then collect the x terms on one side"
+        ],
+        "correctReason": 2
+      },
+      "explanation": "This joins two skills you already have. First expand the brackets on each side, multiplying every term inside. Then move the x terms to one side and the numbers to the other, and divide. Write one line for each step, because most mistakes here are lost signs.",
+      "example": "Solve 4(x − 1) = 2(x + 5).\nExpand both sides: 4x − 4 = 2x + 10.\nSubtract 2x from both sides: 2x − 4 = 10.\nAdd 4 to both sides: 2x = 14.\nDivide both sides by 2: x = 7.\nCheck: 4 × (7 − 1) = 24 and 2 × (7 + 5) = 24, so both sides match.",
+      "practice": {
+        "question": "Solve 2(3x + 1) = 4(x − 3).",
+        "options": ["x = −5", "x = −2", "x = −7", "x = 7"],
+        "answer": 2
+      }
+    },
+    {
+      "id": 11,
+      "title": "Mixed word problems",
+      "needs": [8, 9],
+      "minutes": 12,
+      "check": {
+        "question": "Phone plan A costs ₹200 a month plus ₹2 for each minute. Plan B costs ₹50 a month plus ₹5 for each minute. For how many minutes in a month do they cost the same?",
+        "options": ["30", "50", "75", "150"],
+        "answer": 1,
+        "reasons": [
+          "The gap of ₹150 is covered at Plan B's rate, so 5m = 150",
+          "The two costs are equal, so 200 + 2m = 50 + 5m",
+          "The gap of ₹150 is covered at Plan A's rate, so 2m = 150"
+        ],
+        "correctReason": 1
+      },
+      "explanation": "Some problems describe two amounts that become equal. Choose a letter, write an expression for each amount, then put an equals sign between them. This usually gives an equation with the letter on both sides. Solve it, then check that both amounts really do match.",
+      "example": "Meera has ₹500 and spends ₹40 each day. Kabir has ₹100 and saves ₹60 each day. After how many days do they have the same amount?\nLet the number of days be d: 500 − 40d = 100 + 60d.\nAdd 40d to both sides: 500 = 100 + 100d.\nSubtract 100 from both sides: 400 = 100d.\nDivide both sides by 100: d = 4.\nCheck: 500 − 40 × 4 = 340 and 100 + 60 × 4 = 340, so they match.",
+      "practice": {
+        "question": "Five times a number, minus 6, is equal to twice the number plus 18. What is the number?",
+        "options": ["4", "8", "24", "24/7"],
+        "answer": 1
+      }
+    }
+  ]
+}
